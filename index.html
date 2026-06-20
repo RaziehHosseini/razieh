@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Razieh Hosseini — AI / LLM Engineer</title>
+<meta name="description" content="Razieh Hosseini — Award-winning AI engineer specializing in LLM agents, RAG, knowledge graphs, and production ML systems." />
+<style>
+  :root {
+    --bg: #f6f8fc;
+    --bg-soft: #eef2f9;
+    --card: #ffffff;
+    --text: #1a2236;
+    --muted: #5b6680;
+    --accent: #3b6fe0;
+    --accent-2: #7c5cff;
+    --border: rgba(20, 30, 60, 0.10);
+    --max: 980px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background:
+      radial-gradient(1200px 600px at 80% -10%, rgba(59,111,224,0.12), transparent 60%),
+      radial-gradient(900px 500px at -10% 20%, rgba(124,92,255,0.10), transparent 55%),
+      var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+
+  /* Header / Hero */
+  header {
+    padding: 88px 0 56px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 48px;
+    align-items: center;
+  }
+  .hero-photo {
+    width: 230px;
+    height: 230px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid var(--card);
+    box-shadow: 0 18px 50px rgba(20, 30, 60, 0.18);
+  }
+  @media (max-width: 720px) {
+    header {
+      grid-template-columns: 1fr;
+      justify-items: start;
+      gap: 28px;
+    }
+    .hero-photo { width: 160px; height: 160px; order: -1; }
+  }
+  .eyebrow {
+    display: inline-block;
+    font-size: 0.8rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 14px;
+  }
+  h1 {
+    font-size: clamp(2.4rem, 6vw, 3.8rem);
+    line-height: 1.05;
+    margin: 0 0 14px;
+    letter-spacing: -0.02em;
+  }
+  .tagline {
+    font-size: clamp(1.05rem, 2.4vw, 1.35rem);
+    color: var(--muted);
+    max-width: 720px;
+    margin: 0 0 28px;
+  }
+  .tagline strong { color: var(--text); font-weight: 600; }
+  .cta {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 18px;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--text);
+    transition: transform 0.12s ease, border-color 0.12s ease;
+  }
+  .btn:hover { transform: translateY(-2px); text-decoration: none; border-color: var(--accent); }
+  .btn.primary {
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    color: #ffffff;
+    border: none;
+  }
+
+  /* Sections */
+  section { padding: 40px 0; border-top: 1px solid var(--border); }
+  h2 {
+    font-size: 1.5rem;
+    margin: 0 0 24px;
+    letter-spacing: -0.01em;
+  }
+  h2 .num { color: var(--accent); font-size: 0.95rem; margin-right: 10px; font-weight: 600; }
+
+  .lead { color: var(--muted); max-width: 760px; margin: 0 0 8px; }
+
+  /* Highlights */
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 16px;
+  }
+  .stat {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 20px;
+  }
+  .stat .big {
+    font-size: 1.9rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .stat .label { color: var(--muted); font-size: 0.92rem; margin-top: 4px; }
+
+  /* Projects */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 18px;
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px;
+    transition: transform 0.15s ease, border-color 0.15s ease;
+  }
+  .card:hover { transform: translateY(-4px); border-color: var(--accent); }
+  .card h3 { margin: 0 0 10px; font-size: 1.12rem; }
+  .card p { color: var(--muted); margin: 0 0 14px; font-size: 0.95rem; }
+  .tags { display: flex; flex-wrap: wrap; gap: 7px; }
+  .tag {
+    font-size: 0.74rem;
+    color: var(--accent);
+    background: rgba(110,168,254,0.1);
+    border: 1px solid rgba(110,168,254,0.25);
+    padding: 3px 9px;
+    border-radius: 999px;
+  }
+
+  /* Experience timeline */
+  .timeline { display: grid; gap: 4px; }
+  .job {
+    display: grid;
+    grid-template-columns: 160px 1fr;
+    gap: 20px;
+    padding: 18px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .job:last-child { border-bottom: none; }
+  .job .when { color: var(--muted); font-size: 0.88rem; padding-top: 2px; }
+  .job h3 { margin: 0 0 2px; font-size: 1.05rem; }
+  .job .role { color: var(--accent); font-size: 0.92rem; margin: 0 0 8px; }
+  .job ul { margin: 0; padding-left: 18px; color: var(--muted); font-size: 0.93rem; }
+  .job li { margin-bottom: 4px; }
+
+  /* Skills */
+  .skillset { display: grid; gap: 18px; }
+  .skillrow { }
+  .skillrow .cat { font-weight: 600; margin-bottom: 8px; color: var(--text); }
+  .pill {
+    display: inline-block;
+    font-size: 0.85rem;
+    color: var(--text);
+    background: var(--bg-soft);
+    border: 1px solid var(--border);
+    padding: 5px 12px;
+    border-radius: 8px;
+    margin: 0 6px 6px 0;
+  }
+
+  /* Education */
+  .edu { display: grid; gap: 14px; }
+  .edu .item { display: grid; grid-template-columns: 160px 1fr; gap: 20px; }
+  .edu .when { color: var(--muted); font-size: 0.88rem; }
+  .edu h3 { margin: 0 0 2px; font-size: 1.02rem; }
+  .edu .sub { color: var(--muted); font-size: 0.92rem; }
+
+  /* Quote */
+  blockquote {
+    margin: 0;
+    padding: 22px 26px;
+    background: var(--card);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 14px 14px 0;
+    color: var(--text);
+    font-size: 1.05rem;
+    font-style: italic;
+  }
+  blockquote footer { margin-top: 10px; color: var(--muted); font-style: normal; font-size: 0.88rem; }
+
+  /* Footer */
+  footer.site {
+    padding: 48px 0 60px;
+    border-top: 1px solid var(--border);
+    text-align: center;
+    color: var(--muted);
+  }
+  footer.site .links { display: flex; gap: 18px; justify-content: center; flex-wrap: wrap; margin-bottom: 18px; }
+  footer.site .small { font-size: 0.82rem; }
+
+  @media (max-width: 620px) {
+    .job, .edu .item { grid-template-columns: 1fr; gap: 6px; }
+    header { padding: 64px 0 40px; }
+  }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <span class="eyebrow">AI &amp; LLM Engineer · Germany</span>
+        <h1>Razieh Hosseini</h1>
+        <p class="tagline">
+          Award-winning engineer with <strong>5+ years</strong> building production AI systems —
+          <strong>LLM agents</strong>, <strong>Retrieval-Augmented Generation</strong>,
+          <strong>knowledge graphs</strong>, and the DevOps to ship them at scale.
+        </p>
+        <div class="cta">
+          <a class="btn primary" href="mailto:Hosseini.rz@outlook.com">Get in touch</a>
+          <a class="btn" href="https://www.linkedin.com/in/razieh-h-86896882/" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="btn" href="#projects">View work</a>
+        </div>
+      </div>
+      <img class="hero-photo" src="31793.jpg" alt="Portrait of Razieh Hosseini" />
+    </header>
+  </div>
+
+  <div class="wrap">
+    <section id="about">
+      <h2><span class="num">01</span>About</h2>
+      <p class="lead">
+        I design and deliver LLM-based multi-agent systems that move from research prototype to
+        production. My work spans agent orchestration (LangChain, LangGraph, AutoGen), retrieval
+        over vector stores and knowledge graphs (GraphRAG, LightRAG), and the infrastructure —
+        Kubernetes, Helm, CI/CD — that keeps it running reliably on-premise. I hold an M.Sc. in
+        Geodesy &amp; Geoinformatics from Leibniz University Hannover and am a recipient of the
+        Victor Rizkallah Special Prize for outstanding academic achievement.
+      </p>
+      <div class="stats" style="margin-top:24px">
+        <div class="stat"><div class="big">5+ yrs</div><div class="label">Deep Learning, NLP &amp; LLMs</div></div>
+        <div class="stat"><div class="big">25%</div><div class="label">Faster model inference in production</div></div>
+        <div class="stat"><div class="big">Top 3</div><div class="label">CS rank, University of Isfahan</div></div>
+        <div class="stat"><div class="big">3</div><div class="label">Languages: EN · DE · FA</div></div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <h2><span class="num">02</span>Selected Projects</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>LLM-Powered Test Generation Assistant</h3>
+          <p>
+            An agentic assistant for automotive test engineers that generates optimized,
+            context-aware test cases using GraphRAG/LightRAG over a knowledge graph, with a
+            conversational chatbot, Elasticsearch semantic + fuzzy search, and async LLM
+            inference. Self-hosted on an on-premise cluster with CI &amp; Helm deployment.
+          </p>
+          <div class="tags">
+            <span class="tag">LLM Agents</span><span class="tag">GraphRAG</span>
+            <span class="tag">Elasticsearch</span><span class="tag">Streamlit</span>
+            <span class="tag">Helm / CI</span>
+          </div>
+        </div>
+        <div class="card">
+          <h3>"Project Mate" — Law-Aware Project Assistant</h3>
+          <p>
+            A production assistant that aligns development processes with organizational needs and
+            German legal regulations. Built on on-premise LLMs and Qdrant vector retrieval with
+            instruction-based prompting and map-reduce summarization — designed for
+            privacy-conscious environments.
+          </p>
+          <div class="tags">
+            <span class="tag">RAG</span><span class="tag">Qdrant</span>
+            <span class="tag">On-Prem LLMs</span><span class="tag">Compliance</span>
+          </div>
+        </div>
+        <div class="card">
+          <h3>AI-Driven OCR for Automotive Manufacturing</h3>
+          <p>
+            A robust computer-vision OCR pipeline extracting text from field-acquired images
+            across varied conditions. Models distilled to ONNX for faster, cross-platform
+            inference, with native Android and Windows interfaces for human-AI field testing.
+          </p>
+          <div class="tags">
+            <span class="tag">Computer Vision</span><span class="tag">OCR</span>
+            <span class="tag">ONNX</span><span class="tag">Edge</span>
+          </div>
+        </div>
+        <div class="card">
+          <h3>AI-Driven Strawberry Harvesting Platform</h3>
+          <p>
+            Self-supervised visual encoders (SimCLR, SwAV via VISSL) for feature extraction from
+            unlabeled images, with automated CI/CD for training and deployment. Optimized on edge
+            with TensorRT &amp; Triton in a Kubernetes microservice architecture — 25% lower
+            inference latency.
+          </p>
+          <div class="tags">
+            <span class="tag">Self-Supervised</span><span class="tag">TensorRT</span>
+            <span class="tag">Triton</span><span class="tag">Kubernetes</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience">
+      <h2><span class="num">03</span>Experience</h2>
+      <div class="timeline">
+        <div class="job">
+          <div class="when">Sep 2021 — Present</div>
+          <div>
+            <h3>IAV GmbH — Gifhorn, Germany</h3>
+            <p class="role">Data Scientist · Digital Solutions Powertrain</p>
+            <ul>
+              <li>Lead concept development and PoCs in AI, taking new technologies into productive systems.</li>
+              <li>Design LLM-based multi-agent architectures with LangChain, AutoGen, GraphRAG &amp; LightRAG.</li>
+              <li>Deliver solutions on on-premise Kubernetes/Helm clusters with CI/CD and continuous optimization.</li>
+              <li>Improved deep-learning inference by ~25% for real-world applications.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="job">
+          <div class="when">May 2021 — Aug 2021</div>
+          <div>
+            <h3>NLWKN — Hannover, Germany</h3>
+            <p class="role">Full Stack Developer</p>
+            <ul>
+              <li>Built web applications for environmental-protection solutions at the state water &amp; nature agency.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="job">
+          <div class="when">Apr 2019 — Apr 2021</div>
+          <div>
+            <h3>IAV GmbH — Gifhorn, Germany</h3>
+            <p class="role">Student Employee</p>
+            <ul>
+              <li>Hands-on work in machine-learning research and projects within the AI Technologies section.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <h2><span class="num">04</span>Skills</h2>
+      <div class="skillset">
+        <div class="skillrow">
+          <div class="cat">AI / ML &amp; LLM</div>
+          <span class="pill">Python</span><span class="pill">LangChain</span><span class="pill">LangGraph</span>
+          <span class="pill">Langflow</span><span class="pill">AutoGen</span><span class="pill">FastMCP</span>
+          <span class="pill">OpenAI</span><span class="pill">Hugging Face</span><span class="pill">GraphRAG</span>
+          <span class="pill">LightRAG</span><span class="pill">Elasticsearch</span><span class="pill">Qdrant</span>
+        </div>
+        <div class="skillrow">
+          <div class="cat">Backend &amp; Data</div>
+          <span class="pill">FastAPI</span><span class="pill">OpenAPI</span><span class="pill">PostgreSQL</span>
+          <span class="pill">ONNX</span><span class="pill">TensorRT</span><span class="pill">Triton</span>
+        </div>
+        <div class="skillrow">
+          <div class="cat">DevOps &amp; Infrastructure</div>
+          <span class="pill">Docker</span><span class="pill">Kubernetes</span><span class="pill">Rancher</span>
+          <span class="pill">Helm</span><span class="pill">GitLab CI/CD</span><span class="pill">Kubeflow</span>
+          <span class="pill">Linux / Bash</span><span class="pill">Azure</span><span class="pill">S3</span>
+        </div>
+        <div class="skillrow">
+          <div class="cat">Collaboration</div>
+          <span class="pill">Git</span><span class="pill">Jira</span><span class="pill">Confluence</span>
+          <span class="pill">LaTeX</span><span class="pill">Scrum / Agile</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="education">
+      <h2><span class="num">05</span>Education &amp; Recognition</h2>
+      <div class="edu">
+        <div class="item">
+          <div class="when">2018 — 2021</div>
+          <div>
+            <h3>M.Sc., Geodesy &amp; Geoinformatics</h3>
+            <div class="sub">Gottfried Wilhelm Leibniz Universität Hannover · Thesis: "Autoencoder-Driven Multivariate Time Series Analysis for Outlier Detection"</div>
+          </div>
+        </div>
+        <div class="item">
+          <div class="when">2012 — 2016</div>
+          <div>
+            <h3>B.Sc., Computer Science (Software Engineering)</h3>
+            <div class="sub">University of Isfahan, Iran · Ranked Top 3 in Computer Science</div>
+          </div>
+        </div>
+        <div class="item">
+          <div class="when">Award</div>
+          <div>
+            <h3>Victor Rizkallah Special Prize</h3>
+            <div class="sub">For outstanding academic achievement.</div>
+          </div>
+        </div>
+      </div>
+      <blockquote style="margin-top:28px">
+        "Razieh has profound expertise that she applies effectively and successfully in practice…
+        even for the most difficult problems she finds and implements highly effective solutions,
+        always achieving excellent results."
+        <footer>— IAV GmbH, official interim reference (Zwischenzeugnis), 2025</footer>
+      </blockquote>
+    </section>
+  </div>
+
+  <footer class="site">
+    <div class="wrap">
+      <div class="links">
+        <a href="mailto:Hosseini.rz@outlook.com">Hosseini.rz@outlook.com</a>
+        <a href="https://www.linkedin.com/in/razieh-h-86896882/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="tel:+491778624059">+49 177 8624059</a>
+      </div>
+      <div class="small">Gifhorn, Germany · Open to AI / LLM engineering roles</div>
+      <div class="small" style="margin-top:8px">© 2026 Razieh Hosseini</div>
+    </div>
+  </footer>
+</body>
+</html>
