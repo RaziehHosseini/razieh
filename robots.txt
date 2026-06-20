@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://raziehhosseini.github.io/razieh/sitemap.xml
